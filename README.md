@@ -37,6 +37,8 @@ sujeito a  Σ dᵢ  para i ∈ S  ≤  T
 
 Cada atividade entra no máximo uma vez e é indivisível. Nome e disciplina servem só para exibição e não entram no cálculo. Os minutos são usados exatamente como informados, sem arredondamento.
 
+A prova da recorrência, a tabela completa do exemplo, a reconstrução passo a passo e a análise do guloso estão em [`docs/modelagem.md`](./docs/modelagem.md).
+
 ### Limitações
 
 - A prioridade é uma nota do usuário. A soma das prioridades **não é uma previsão de aprendizado**.
@@ -166,6 +168,7 @@ G55_Programacao_Dinamica_PA_26.2/
 │   ├── package.json
 │   └── vite.config.ts
 ├── docs/
+│   ├── modelagem.md          # modelagem, prova, exemplo completo e análise do guloso
 │   └── img/                  # capturas da aplicação
 ├── docker-compose.yml
 └── README.md
