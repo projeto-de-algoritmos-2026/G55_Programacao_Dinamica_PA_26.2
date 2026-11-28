@@ -101,6 +101,10 @@ export function Revelacao({ resposta, atividades, tentativa, onJogarDeNovo }: Pr
             rotulo="Plano ótimo"
             atrasoEntrada={900}
           />
+          <p className="mt-1.5 text-sm text-giz/75 tabular-nums" data-testid="tempo-plano-otimo">
+            Tempo usado: <strong className="text-giz">{pd.tempo_usado} de {capacidade} min</strong> · sobram{' '}
+            <strong className="text-giz">{pd.tempo_restante} min</strong>
+          </p>
         </Linha>
       </div>
 
