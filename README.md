@@ -238,6 +238,13 @@ uv run pytest
 
 A suíte cobre os casos de borda (lista vazia, capacidade zero, atividades maiores que o tempo, encaixe exato, empates), o contraexemplo do guloso, as validações da API e a comparação da PD com a força bruta em 500 instâncias aleatórias com semente fixa. Ela também detecta as duas falhas clássicas de implementação: incluir a atividade no empate durante a reconstrução e ler a linha `i` no ramo "incluir".
 
+**Capturas do README**, a partir de `frontend/`, com a aplicação no ar (com ou sem Docker):
+
+```bash
+npx playwright install chromium   # só na primeira vez
+npm run capturas                  # regrava as imagens em docs/img
+```
+
 ---
 
 ## Uso
@@ -316,7 +323,7 @@ Os inteiros são estritos: `"5"` e `5.5` são rejeitados, não convertidos. Entr
 
 ## Screenshots
 
-Capturas reais em 1366×768, feitas com Playwright sobre a aplicação rodando com `docker compose up`.
+Capturas reais em 1366×768, geradas por `npm run capturas` (Playwright) com a aplicação rodando. No estado de erro, o script simula o backend fora do ar fazendo as chamadas à API falharem.
 
 | Tela inicial com os desafios prontos | Edição de uma atividade |
 | :---: | :---: |
