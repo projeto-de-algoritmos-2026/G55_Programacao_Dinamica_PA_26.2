@@ -98,7 +98,7 @@ Enumera todos os subconjuntos, descarta os que passam de `T` e fica com a maior 
 - [x] Cadastro, edição e remoção de atividades, com validação no formulário pelas mesmas regras da API
 - [x] Três desafios prontos (exemplos locais, sem APIs externas), com confirmação antes de substituir a lista atual
 - [x] Modo jogo: o usuário monta a própria tentativa numa régua de minutos, com placar ao vivo e recusa das atividades que não cabem
-- [x] Revelação do plano ótimo por programação dinâmica: prioridade total, atividades selecionadas na régua de minutos (com o tempo que sobrou) e a lista das que ficaram de fora
+- [x] Revelação do plano ótimo por programação dinâmica: prioridade total, atividades selecionadas na régua de minutos, tempo usado, tempo restante e a lista das que ficaram de fora
 - [x] Comparação da tentativa do usuário, do guloso e da PD, com a decisão do guloso em cada atividade
 - [x] Guloso identificado como heurística sem garantia de otimalidade, com mensagem própria quando ele empata com a PD
 - [x] Tabela da PD com o caminho da reconstrução e navegação pelos passos (botões ou setas do teclado), para até 8 atividades e 30 minutos
@@ -247,6 +247,7 @@ A suíte cobre os casos de borda (lista vazia, capacidade zero, atividades maior
    - o placar de 0 a 3 estrelas da sua tentativa em relação ao ótimo;
    - o placar Você × Guloso × PD, em pontos de prioridade;
    - as três réguas de minutos, uma embaixo da outra: a sua, a do guloso (com a sobra destacada) e a da programação dinâmica;
+   - o tempo usado e o tempo restante do plano ótimo;
    - as atividades que ficaram de fora do plano ótimo.
 6. Use a aba **Comparar com o guloso** para ver em que ordem o guloso examinou as atividades e por que cada uma entrou ou foi pulada.
 7. Use a aba **Como a PD decidiu** para ver a tabela `OPT[i][t]` e percorrer a reconstrução com **Anterior** e **Próximo** (ou as setas ← e →). Cada passo destaca as células consultadas e mostra os valores sem e com a atividade. Acima de 8 atividades ou 30 minutos, a aba avisa que a tabela não é exibida.
