@@ -316,7 +316,23 @@ Os inteiros são estritos: `"5"` e `5.5` são rejeitados, não convertidos. Entr
 
 ## Screenshots
 
-Pendente.
+Capturas reais em 1366×768, feitas com Playwright sobre a aplicação rodando com `docker compose up`.
+
+| Tela inicial com os desafios prontos | Edição de uma atividade |
+| :---: | :---: |
+| ![Tela inicial com o campo de tempo, a mesa vazia e os três desafios prontos](./docs/img/inicio.png) | ![Folha de edição com nome, disciplina, duração e prioridade](./docs/img/cadastro.png) |
+
+| Tentativa na régua, com uma atividade recusada | Revelação: você × guloso × plano ótimo |
+| :---: | :---: |
+| ![Régua com 135 de 180 minutos ocupados e o aviso de que a lista de exercícios não cabe](./docs/img/tentativa.png) | ![Placar 8, 8 e 10 com as três réguas e o tempo usado do plano ótimo](./docs/img/revelacao.png) |
+
+| Comparação com o guloso | Tabela da PD e reconstrução passo a passo |
+| :---: | :---: |
+| ![Ordem do guloso com as atividades que entraram e as que foram puladas](./docs/img/comparacao.png) | ![Tabela OPT do contraexemplo no passo 2, com as células consultadas destacadas](./docs/img/tabela.png) |
+
+| Estado de erro (backend fora do ar) | |
+| :---: | :---: |
+| ![Indicador sem conexão e mensagem de erro ao calcular](./docs/img/estado-erro.png) | |
 
 ---
 
