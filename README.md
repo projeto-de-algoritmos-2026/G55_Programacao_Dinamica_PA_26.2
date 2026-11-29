@@ -72,7 +72,7 @@ OPT[i][t] = max( OPT[i-1][t],  pᵢ + OPT[i-1][t - dᵢ] )    se dᵢ ≤ t
 
 A resposta é `OPT[n][T]`. Os dois ramos olham para a linha `i-1`, o que impede usar a mesma atividade duas vezes (se o ramo "incluir" olhasse para a linha `i`, o problema viraria a mochila ilimitada).
 
-A **reconstrução** começa em `(n, T)` e sobe uma linha por passo: se `OPT[i][t] == OPT[i-1][t]`, a atividade `i` é descartada; senão ela entra e `t` diminui em `dᵢ`. Essa regra também decide os **empates** de forma determinística: quando há mais de uma solução ótima, ficam as atividades que aparecem antes na lista.
+A **reconstrução** começa em `(n, T)` e sobe uma linha por passo: se `OPT[i][t] == OPT[i-1][t]`, a atividade `i` é descartada; senão, ela entra e `t` diminui em `dᵢ`. Essa regra também decide os **empates** de forma determinística: quando há mais de uma solução ótima, ficam as atividades que aparecem antes na lista.
 
 O tempo `Θ(n·T)` é **pseudopolinomial**: cresce com o valor de `T`, não com o número de bits usados para escrevê-lo. Aqui isso não é problema, porque o tempo de estudo de uma pessoa é limitado. A tabela inteira fica em memória (`Θ(n·T)` de espaço) porque é usada na reconstrução e na visualização.
 
@@ -200,7 +200,7 @@ O frontend só sobe depois que o backend responde em `/api/saude`. Quando os doi
 | `http://localhost:5173` | Interface do EstudaPlan |
 | `http://localhost:8000/docs` | Documentação interativa da API |
 
-Para parar, use `Ctrl+C` ou, em outro terminal, `docker compose down`. O código é copiado para as imagens, então depois de alterá-lo rode `docker compose up --build` de novo.
+Para parar, use `Ctrl+C` ou, em outro terminal, `docker compose down`. O código é copiado para as imagens, então, depois de alterá-lo, rode `docker compose up --build` de novo.
 
 **Testes dentro do container:**
 
@@ -254,9 +254,9 @@ npm run capturas                  # regrava as imagens em docs/img
 3. Informe **quanto tempo você tem**, em minutos.
 4. Monte sua tentativa: toque nas atividades da mesa para colocá-las na régua e toque na régua para tirar. Uma atividade que não cabe no tempo restante é recusada com o número de minutos que faltam.
 5. Clique em **Ver o plano ótimo** (ou **Comparar com o plano ótimo**, se você montou uma tentativa). A revelação mostra:
-   - o placar de 0 a 3 estrelas da sua tentativa em relação ao ótimo;
-   - o placar Você × Guloso × PD, em pontos de prioridade;
-   - as três réguas de minutos, uma embaixo da outra: a sua, a do guloso (com a sobra destacada) e a da programação dinâmica;
+   - se você montou uma tentativa, uma nota de 0 a 3 estrelas em relação ao ótimo;
+   - o placar em pontos de prioridade: o seu (se houver tentativa), o do guloso e o da PD;
+   - as réguas de minutos, uma embaixo da outra: a sua (se houver), a do guloso (com a sobra destacada) e a da programação dinâmica;
    - o tempo usado e o tempo restante do plano ótimo;
    - as atividades que ficaram de fora do plano ótimo.
 6. Use a aba **Comparar com o guloso** para ver em que ordem o guloso examinou as atividades e por que cada uma entrou ou foi pulada.
@@ -270,7 +270,7 @@ npm run capturas                  # regrava as imagens em docs/img
 | Empate entre atividades | 5 min | 2 idênticas | A regra de empate: a PD fica com a que aparece primeiro |
 | Tarde de estudos | 180 min | 8, de 15 a 60 min | Um caso realista, grande demais para a tabela didática |
 
-Em **Tarde de estudos**, o plano ótimo é único: as atividades `t1`, `t2`, `t5` e `t7`, com 30 pontos e os 180 minutos ocupados. Esse resultado foi conferido pela força bruta nos testes. Nessa instância o guloso também chega a 30 pontos, o que mostra que ele pode acertar sem que isso valha sempre.
+Em **Tarde de estudos**, o plano ótimo é único: as atividades `t1`, `t2`, `t5` e `t7`, com 30 pontos e os 180 minutos ocupados. Esse resultado foi conferido pela força bruta nos testes. Nessa instância, o guloso também chega a 30 pontos, o que mostra que ele pode acertar sem que isso valha sempre.
 
 ### API
 

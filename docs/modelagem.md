@@ -76,7 +76,7 @@ A resposta é `OPT[n][T]`.
 
 ### Por que a recorrência está correta
 
-A prova é por indução em `i`. Para `i = 0` a afirmação vale pelo caso base. Suponha que a linha `i-1` esteja correta e considere uma solução ótima `S` para as atividades `1..i` em `t` minutos. Há dois casos:
+A prova é por indução em `i`. Para `i = 0`, a afirmação vale pelo caso base. Suponha que a linha `i-1` esteja correta e considere uma solução ótima `S` para as atividades `1..i` em `t` minutos. Há dois casos:
 
 - **A atividade `i` não está em `S`.** Então `S` usa só as atividades `1..i-1` em `t` minutos, e seu valor é no máximo `OPT[i-1][t]`. Esse valor é atingível sem a atividade `i`.
 - **A atividade `i` está em `S`.** Então `dᵢ ≤ t`, e `S \ {i}` usa só as atividades `1..i-1` em `t - dᵢ` minutos. Seu valor é no máximo `OPT[i-1][t - dᵢ]`, logo o de `S` é no máximo `pᵢ + OPT[i-1][t - dᵢ]`. Esse valor também é atingível: basta acrescentar `i` a uma solução ótima de `(i-1, t - dᵢ)`, que cabe porque sobram exatamente `dᵢ` minutos.
@@ -131,7 +131,7 @@ Cada passo vai de `i` para `i-1`, então cada atividade é examinada uma única 
 
 Os valores da tabela são os mesmos com qualquer critério de comparação no preenchimento; o empate é decidido **na reconstrução**. Quando `OPT[i][t] == OPT[i-1][t]`, a atividade `i` é descartada, **mesmo que incluí-la também levasse a uma solução ótima**.
 
-Como a reconstrução percorre a lista do fim para o começo e descarta sempre que pode, quando há mais de uma solução ótima as atividades do fim da lista são deixadas de fora sempre que possível, e ficam as que aparecem **antes**. A regra não tenta minimizar o tempo usado; ela garante que a mesma entrada produza sempre a mesma saída.
+Como a reconstrução percorre a lista do fim para o começo e descarta sempre que pode, as atividades do fim da lista ficam de fora sempre que isso não piora o resultado. Na prática, quando há mais de uma solução ótima, ficam as que aparecem **antes**. A regra não tenta minimizar o tempo usado; ela garante que a mesma entrada produza sempre a mesma saída.
 
 O desafio **Empate entre atividades** mostra a regra com duas atividades idênticas e `T = 5`:
 
@@ -163,7 +163,7 @@ A tabela inteira fica em memória porque é usada na reconstrução e na visuali
 
 ### Por que `Θ(n·T)` é pseudopolinomial
 
-O tempo cresce com o **valor** de `T`, não com o **tamanho** da entrada. Escrever `T` ocupa cerca de `log₂ T` bits, então `T` é exponencial no número de bits: acrescentar um dígito a `T` multiplica o trabalho por 10, embora a entrada tenha crescido só um caractere. Por isso a PD não é um algoritmo polinomial para a Mochila 0/1 em geral, que é NP-difícil.
+O tempo cresce com o **valor** de `T`, não com o **tamanho** da entrada. Escrever `T` ocupa cerca de `log₂ T` bits, então `T` é exponencial no número de bits: acrescentar um dígito a `T` multiplica o trabalho por 10, embora a entrada tenha crescido só um caractere. Por isso, a PD não é um algoritmo polinomial para a Mochila 0/1 em geral, que é NP-difícil.
 
 Ela é eficiente quando `T` é limitado por um polinômio em `n`. É o caso aqui: o tempo de estudo de uma pessoa é pequeno, e a aplicação limita `T` a 3000 minutos (50 horas).
 
@@ -231,7 +231,7 @@ Usa as mesmas entradas e a mesma restrição de tempo:
 2. Desempata, em ordem, por maior prioridade, menor duração e posição na lista.
 3. Percorre a lista ordenada e inclui cada atividade que ainda cabe. Uma atividade que não cabe é **pulada**, e a varredura continua.
 
-O resultado sempre respeita o tempo, mas **não tem garantia de otimalidade**. Essa regra é ótima para a **mochila fracionária**, em que é permitido levar parte de um item. Na Mochila 0/1 as atividades são indivisíveis, e a parte do tempo que sobra pode ficar sem uso.
+O resultado sempre respeita o tempo, mas **não tem garantia de otimalidade**. Essa regra é ótima para a **mochila fracionária**, em que é permitido levar parte de um item. Na Mochila 0/1, as atividades são indivisíveis, e a parte do tempo que sobra pode ficar sem uso.
 
 ### Contraexemplo
 
@@ -254,7 +254,7 @@ A diferença não fica limitada a poucos pontos. Com `T = 10` e duas atividades:
 | A | 1 | 2 | 2 |
 | B | 10 | 10 | 1 |
 
-O guloso escolhe A, que tem a melhor razão, e B deixa de caber: total **2**. A solução ótima é B sozinha, com total **10**, cinco vezes mais. Fora dos limites de prioridade da aplicação, trocando 10 por um `T` qualquer em B, a razão entre o ótimo e o guloso cresce sem limite. É a mesma ideia do contraexemplo: uma boa razão não compensa ocupar o tempo de forma ruim.
+O guloso escolhe A, que tem a melhor razão, e B deixa de caber: total **2**. A solução ótima é B sozinha, com total **10**, cinco vezes mais. Sem o limite de prioridade da aplicação, com `T = M` e B valendo `M` minutos e `M` pontos, o guloso continua com 2 e o ótimo passa a ser `M`: a razão entre os dois cresce sem limite. É a mesma ideia do contraexemplo: uma boa razão não compensa ocupar o tempo de forma ruim.
 
 ### Quando o guloso acerta
 
