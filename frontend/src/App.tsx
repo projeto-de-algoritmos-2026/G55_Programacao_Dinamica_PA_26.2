@@ -229,10 +229,21 @@ function App() {
             </div>
           </div>
           <div className="flex items-center gap-4">
-            {statusApi === 'erro' && (
-              <span className="flex items-center gap-1.5 text-sm text-tinta-suave" data-testid="status-api">
+            {statusApi === 'erro' ? (
+              <span className="flex items-center gap-1.5 text-sm font-bold text-tomate" data-testid="status-api">
                 <span className="h-2.5 w-2.5 rounded-full bg-tomate" />
                 Sem conexão com o servidor
+              </span>
+            ) : (
+              <span
+                className="flex items-center gap-1.5 text-xs text-tinta-suave/80"
+                data-testid="status-api"
+                role="status"
+              >
+                <span
+                  className={`h-2 w-2 rounded-full ${statusApi === 'ok' ? 'bg-menta' : 'animate-pulse bg-papel-funda'}`}
+                />
+                {statusApi === 'ok' ? 'Conectado' : 'Conectando…'}
               </span>
             )}
             {atividades.length > 0 && (

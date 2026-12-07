@@ -251,7 +251,7 @@ npm run capturas                  # regrava as imagens em docs/img
 
 A tela principal usa linguagem do dia a dia, para quem não conhece o algoritmo: o guloso aparece como **Atalho** ("o que rende mais por minuto primeiro") e a solução da programação dinâmica como **Melhor plano**. Os termos técnicos (algoritmo guloso, programação dinâmica, `OPT[i][t]`) ficam nas abas abertas depois da revelação, onde são explicados.
 
-1. Acesse `http://localhost:5173` com o backend em execução. Se a API não responder, um aviso aparece no topo.
+1. Acesse `http://localhost:5173` com o backend em execução. Um indicador discreto no topo mostra se o servidor está conectado; se a API não responder, ele vira um aviso em vermelho.
 2. Escolha um dos desafios prontos na tela inicial, ou cadastre suas próprias atividades em **Nova atividade** com nome, disciplina, duração em minutos e prioridade de 1 a 10. Cada atividade pode ser editada ou removida. Com atividades já cadastradas, os desafios ficam no botão **Desafios prontos**, no topo.
 3. Informe **quanto tempo você tem**, em minutos.
 4. Monte sua tentativa: toque nas suas atividades para colocá-las na régua e toque na régua para tirar. Uma atividade que não cabe no tempo restante é recusada com o número de minutos que faltam.
