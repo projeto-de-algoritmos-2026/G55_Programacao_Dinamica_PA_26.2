@@ -137,6 +137,7 @@ function App() {
   }
 
   function remover(id: string) {
+    if (atividades.length === 1) setMenuExemplos(false)
     setAtividades((lista) => lista.filter((a) => a.id !== id))
     setEscolhas((lista) => lista.filter((e) => e !== id))
   }
@@ -170,7 +171,7 @@ function App() {
       return
     }
     if (atividades.length > N_MAX) {
-      setErro(`A mesa aceita no máximo ${N_MAX} atividades.`)
+      setErro(`Você pode ter no máximo ${N_MAX} atividades.`)
       return
     }
     const requisicao: RequisicaoPlano = { tempo_disponivel: tempo, atividades }
@@ -228,71 +229,71 @@ function App() {
             </div>
           </div>
           <div className="flex items-center gap-4">
-            <span className="flex items-center gap-1.5 text-sm text-tinta-suave" data-testid="status-api">
-              <span
-                className={`h-2.5 w-2.5 rounded-full ${
-                  statusApi === 'ok' ? 'bg-menta' : statusApi === 'erro' ? 'bg-tomate' : 'bg-papel-funda'
-                }`}
-              />
-              {statusApi === 'ok' ? 'Conectado' : statusApi === 'erro' ? 'Sem conexão com a API' : 'Conectando…'}
-            </span>
-            <div className="relative">
-              <button
-                type="button"
-                onClick={() => {
-                  setMenuExemplos((v) => !v)
-                  setExemploPendente(null)
-                }}
-                disabled={exemplos.length === 0}
-                aria-expanded={menuExemplos}
-                className="rounded-xl border-2 border-lousa-linha bg-superficie px-4 py-2 font-bold text-tinta shadow-[0_3px_0_var(--color-lousa-linha)] active:translate-y-[3px] active:shadow-none disabled:opacity-40"
-              >
-                Desafios prontos
-              </button>
-              {menuExemplos && (
-                <div className="absolute right-0 z-30 mt-2 w-80 animate-surgir rounded-2xl border-2 border-lousa-linha bg-superficie p-2 shadow-[6px_6px_0_#0a0b26]">
-                  {exemploPendente ? (
-                    <div className="space-y-3 p-2">
-                      <p className="font-bold">
-                        Trocar suas {atividades.length} atividades por “{exemploPendente.nome}”?
-                      </p>
-                      <p className="text-sm text-tinta-suave">{exemploPendente.descricao}</p>
-                      <div className="flex gap-2">
-                        <button
-                          type="button"
-                          onClick={() => carregarExemplo(exemploPendente)}
-                          className="rounded-xl bg-girassol px-4 py-2 text-sm font-bold text-breu"
-                        >
-                          Trocar
-                        </button>
-                        <button
-                          type="button"
-                          onClick={() => setExemploPendente(null)}
-                          className="rounded-xl px-4 py-2 text-sm font-bold text-tinta-suave hover:bg-papel"
-                        >
-                          Manter as minhas
-                        </button>
-                      </div>
-                    </div>
-                  ) : (
-                    <ul>
-                      {exemplos.map((e) => (
-                        <li key={e.id}>
+            {statusApi === 'erro' && (
+              <span className="flex items-center gap-1.5 text-sm text-tinta-suave" data-testid="status-api">
+                <span className="h-2.5 w-2.5 rounded-full bg-tomate" />
+                Sem conexão com o servidor
+              </span>
+            )}
+            {atividades.length > 0 && (
+              <div className="relative">
+                <button
+                  type="button"
+                  onClick={() => {
+                    setMenuExemplos((v) => !v)
+                    setExemploPendente(null)
+                  }}
+                  disabled={exemplos.length === 0}
+                  aria-expanded={menuExemplos}
+                  className="rounded-xl border-2 border-lousa-linha bg-superficie px-4 py-2 font-bold text-tinta shadow-[0_3px_0_var(--color-lousa-linha)] active:translate-y-[3px] active:shadow-none disabled:opacity-40"
+                >
+                  Desafios prontos
+                </button>
+                {menuExemplos && (
+                  <div className="absolute right-0 z-30 mt-2 w-80 animate-surgir rounded-2xl border-2 border-lousa-linha bg-superficie p-2 shadow-[6px_6px_0_#0a0b26]">
+                    {exemploPendente ? (
+                      <div className="space-y-3 p-2">
+                        <p className="font-bold">
+                          Trocar suas {atividades.length} atividades por “{exemploPendente.nome}”?
+                        </p>
+                        <p className="text-sm text-tinta-suave">{exemploPendente.descricao}</p>
+                        <div className="flex gap-2">
                           <button
                             type="button"
-                            onClick={() => pedirExemplo(e)}
-                            className="w-full rounded-xl p-3 text-left hover:bg-papel"
+                            onClick={() => carregarExemplo(exemploPendente)}
+                            className="rounded-xl bg-girassol px-4 py-2 text-sm font-bold text-breu"
                           >
-                            <span className="block font-bold">{e.nome}</span>
-                            <span className="block text-sm text-tinta-suave">{e.descricao}</span>
+                            Trocar
                           </button>
-                        </li>
-                      ))}
-                    </ul>
-                  )}
-                </div>
-              )}
-            </div>
+                          <button
+                            type="button"
+                            onClick={() => setExemploPendente(null)}
+                            className="rounded-xl px-4 py-2 text-sm font-bold text-tinta-suave hover:bg-papel"
+                          >
+                            Manter as minhas
+                          </button>
+                        </div>
+                      </div>
+                    ) : (
+                      <ul>
+                        {exemplos.map((e) => (
+                          <li key={e.id}>
+                            <button
+                              type="button"
+                              onClick={() => pedirExemplo(e)}
+                              className="w-full rounded-xl p-3 text-left hover:bg-papel"
+                            >
+                              <span className="block font-bold">{e.nome}</span>
+                              <span className="block text-sm text-tinta-suave">{e.descricao}</span>
+                            </button>
+                          </li>
+                        ))}
+                      </ul>
+                    )}
+                  </div>
+                )}
+              </div>
+            )}
           </div>
         </header>
 
@@ -327,7 +328,7 @@ function App() {
                 semAtividades={atividades.length === 0}
                 exemplos={exemplos}
                 recusa={recusa}
-                aviso={plano ? 'A mesa ou o tempo mudou desde a última revelação. Jogue de novo para recalcular.' : null}
+                aviso={plano ? 'As atividades ou o tempo mudaram desde a última comparação. Jogue de novo para recalcular.' : null}
                 erro={erro}
                 carregando={carregando}
                 onTirar={alternar}
@@ -354,10 +355,10 @@ function App() {
           <section aria-label="Entenda a jogada" className="mx-auto max-w-7xl px-4 pb-16 sm:px-6">
             <div role="tablist" className="mb-6 inline-flex rounded-2xl bg-papel-funda p-1.5">
               <BotaoAba ativa={aba === 'guloso'} onClick={() => setAba('guloso')}>
-                Comparar com o guloso
+                Comparar com o atalho
               </BotaoAba>
               <BotaoAba ativa={aba === 'tabela'} onClick={() => setAba('tabela')}>
-                Como a PD decidiu
+                Como o EstudaPlan decidiu
               </BotaoAba>
             </div>
             <div role="tabpanel">
@@ -365,9 +366,9 @@ function App() {
               {aba === 'tabela' &&
                 (!plano.resposta.tabela_disponivel ? (
                   <div className="max-w-prose space-y-2">
-                    <h3 className="font-display text-2xl font-extrabold">Como a programação dinâmica decidiu</h3>
+                    <h3 className="font-display text-2xl font-extrabold">Como o EstudaPlan decidiu</h3>
                     <p className="text-tinta-suave">
-                      {MENSAGEM_FORA_DO_LIMITE} Carregue o desafio “Contraexemplo do guloso” para ver a tabela
+                      {MENSAGEM_FORA_DO_LIMITE} Carregue o desafio “Quando o atalho falha” para ver a tabela
                       passo a passo.
                     </p>
                   </div>

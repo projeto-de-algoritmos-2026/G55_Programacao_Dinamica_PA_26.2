@@ -11,7 +11,7 @@ import type {
 /** Erro com mensagem pronta para mostrar na tela. */
 export class ErroDaApi extends Error {}
 
-const SEM_CONEXAO = 'Não foi possível conectar à API. Verifique se o backend está rodando.'
+const SEM_CONEXAO = 'Não foi possível conectar ao servidor. Verifique se o backend está rodando.'
 
 const NOMES_DE_CAMPO: Record<string, string> = {
   tempo_disponivel: 'Tempo disponível',
@@ -34,7 +34,7 @@ function mensagemDoErro(corpo: unknown, status: number): string {
     const onde = typeof indice === 'number' ? ` (atividade ${indice + 1})` : ''
     return prefixo ? `${prefixo}${onde}: ${msg}` : msg
   }
-  return `A API respondeu com erro (HTTP ${status}).`
+  return `O servidor respondeu com erro (HTTP ${status}).`
 }
 
 async function pedir<T>(caminho: string, corpo?: unknown): Promise<T> {
@@ -53,7 +53,7 @@ async function pedir<T>(caminho: string, corpo?: unknown): Promise<T> {
   // O proxy do Vite responde 502 sem corpo JSON quando o backend está fora do ar.
   if (dados === null && [502, 503, 504].includes(resposta.status)) throw new ErroDaApi(SEM_CONEXAO)
   if (!resposta.ok) throw new ErroDaApi(mensagemDoErro(dados, resposta.status))
-  if (dados === null) throw new ErroDaApi('A API devolveu uma resposta vazia ou inválida.')
+  if (dados === null) throw new ErroDaApi('O servidor devolveu uma resposta vazia ou inválida.')
   return dados as T
 }
 

@@ -28,17 +28,21 @@ export function ComparacaoGuloso({ resposta, atividades }: Props) {
   const fila = filaDoGuloso(resposta, atividades)
 
   return (
-    <section aria-label="Comparação com o guloso" className="space-y-5">
+    <section aria-label="Comparação com o atalho" className="space-y-5">
       <div className="max-w-prose space-y-2">
-        <h3 className="font-display text-2xl font-extrabold">A estratégia do guloso</h3>
+        <h3 className="font-display text-2xl font-extrabold">O atalho: o que rende mais por minuto primeiro</h3>
         <p className="text-tinta-suave">
-          Ordena as atividades por prioridade por minuto e vai colocando na régua cada uma que ainda cabe. É rápido
-          e parece sensato, mas é uma heurística sem garantia de otimalidade.
+          Ordena as atividades por pontos por minuto e vai colocando na régua cada uma que ainda cabe. É rápido e
+          parece sensato, mas não garante o melhor resultado.
+        </p>
+        <p className="text-sm text-tinta-suave">
+          Em computação, essa estratégia se chama <strong>algoritmo guloso</strong>: decide uma atividade de cada
+          vez, sem voltar atrás.
         </p>
         <p className="font-bold">
           {comparacao.guloso_atingiu_otimo
-            ? `Aqui ele empatou com a programação dinâmica: ${guloso.prioridade_total} pontos. Em outras instâncias pode perder.`
-            : `Resultado: ${guloso.prioridade_total} pontos, contra ${pd.prioridade_total} do plano ótimo. Ficou ${comparacao.diferenca_prioridade} ${comparacao.diferenca_prioridade === 1 ? 'ponto' : 'pontos'} atrás.`}
+            ? `Aqui ele empatou com o melhor plano: ${guloso.prioridade_total} pontos. Com outras atividades ele pode perder.`
+            : `Resultado: ${guloso.prioridade_total} pontos, contra ${pd.prioridade_total} do melhor plano. Ficou ${comparacao.diferenca_prioridade} ${comparacao.diferenca_prioridade === 1 ? 'ponto' : 'pontos'} atrás.`}
         </p>
       </div>
 
@@ -83,8 +87,9 @@ export function ComparacaoGuloso({ resposta, atividades }: Props) {
       )}
 
       <p className="max-w-prose text-sm text-tinta-suave">
-        A razão aparece aqui só para explicar a ordem; o algoritmo compara com inteiros. Escolher sempre a melhor
-        razão pode deixar uma sobra em que nada mais cabe, e é aí que a programação dinâmica ganha.
+        Os pontos por minuto aparecem aqui só para explicar a ordem (o algoritmo compara com números inteiros).
+        Pegar sempre o que rende mais por minuto pode deixar uma sobra em que nada mais cabe, e é aí que o
+        EstudaPlan, com programação dinâmica, ganha.
       </p>
     </section>
   )

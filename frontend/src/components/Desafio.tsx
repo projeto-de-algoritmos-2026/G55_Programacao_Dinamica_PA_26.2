@@ -31,11 +31,12 @@ export function Desafio(props: Props) {
     return (
       <div className="space-y-5">
         <h2 className="font-display text-3xl leading-tight font-extrabold text-giz [font-stretch:90%]">
-          Sua tarde não cabe tudo. Escolha o que entra.
+          Nem tudo cabe na sua tarde. Escolha o que entra.
         </h2>
         <p className="max-w-prose text-giz/80">
-          Cada atividade tem uma duração e uma prioridade que você define. O objetivo é somar o máximo de
-          prioridade sem passar do tempo. Monte sua tentativa e depois compare com o plano ótimo.
+          Cada atividade tem uma duração e uma nota de 1 a 10 para o quanto ela importa. Cada ponto da nota
+          vale um ponto no placar. Escolha as atividades que somam mais pontos sem passar do tempo e depois
+          compare com o melhor plano que o EstudaPlan encontra.
         </p>
         {props.exemplos.length > 0 && (
           <div className="space-y-2">
@@ -49,7 +50,8 @@ export function Desafio(props: Props) {
                   className="rounded-2xl border-2 border-lousa-linha bg-lousa-clara p-3 text-left text-giz transition hover:-translate-y-0.5 hover:border-girassol"
                 >
                   <span className="block font-display text-lg font-bold">{e.nome}</span>
-                  <span className="mt-1 block text-xs text-giz/70">
+                  <span className="mt-1 block text-sm text-giz/80">{e.descricao}</span>
+                  <span className="mt-2 block text-xs text-giz/60">
                     {e.atividades.length} atividades em {e.tempo_disponivel} min
                   </span>
                 </button>
@@ -57,7 +59,7 @@ export function Desafio(props: Props) {
             </div>
           </div>
         )}
-        <p className="text-sm text-giz/60">Ou crie suas próprias atividades na mesa.</p>
+        <p className="text-sm text-giz/60">Ou adicione suas próprias atividades em “Nova atividade”.</p>
       </div>
     )
   }
@@ -68,7 +70,7 @@ export function Desafio(props: Props) {
         <div>
           <h2 className="font-display text-3xl font-extrabold text-giz [font-stretch:90%]">Sua tentativa</h2>
           <p className="text-sm text-giz/70">
-            Toque nas atividades da mesa para colocá-las na régua. Toque na régua para tirar.
+            Toque nas suas atividades para colocá-las na régua. Toque na régua para tirar.
           </p>
         </div>
         <div className="flex gap-5 text-giz">
@@ -111,7 +113,7 @@ export function Desafio(props: Props) {
         disabled={carregando}
         className="w-full rounded-2xl bg-girassol px-6 py-4 font-display text-xl font-extrabold text-breu shadow-[0_5px_0_var(--color-girassol-funda)] transition active:translate-y-[5px] active:shadow-none disabled:opacity-60 sm:w-auto"
       >
-        {carregando ? 'Calculando…' : escolhidas.length === 0 ? 'Ver o plano ótimo' : 'Comparar com o plano ótimo'}
+        {carregando ? 'Calculando…' : escolhidas.length === 0 ? 'Ver o melhor plano' : 'Comparar com o melhor plano'}
       </button>
     </div>
   )

@@ -12,7 +12,7 @@ interface Props {
   onNova: () => void
 }
 
-/** A mesa: as atividades como peças, maiores quanto mais tempo levam. */
+/** Suas atividades, como peças maiores quanto mais tempo levam. */
 export function ListaAtividades({ atividades, naRegua, recusa, onAlternar, onEditar, onRemover, onNova }: Props) {
   const total = atividades.reduce((soma, a) => soma + a.duracao, 0)
   const maior = Math.max(...atividades.map((a) => a.duracao), 1)
@@ -22,13 +22,13 @@ export function ListaAtividades({ atividades, naRegua, recusa, onAlternar, onEdi
     <section aria-labelledby="titulo-mesa" className="space-y-3">
       <div className="flex flex-wrap items-baseline justify-between gap-2">
         <h2 id="titulo-mesa" className="font-display text-2xl font-extrabold">
-          Sua mesa
+          Suas atividades
         </h2>
-        <p className="text-sm text-tinta-suave">
-          {atividades.length === 0
-            ? 'Nenhuma atividade ainda'
-            : `${atividades.length} ${atividades.length === 1 ? 'atividade' : 'atividades'}, ${total} min no total`}
-        </p>
+        {atividades.length > 0 && (
+          <p className="text-sm text-tinta-suave">
+            {atividades.length} {atividades.length === 1 ? 'atividade' : 'atividades'}, {total} min no total
+          </p>
+        )}
       </div>
 
       <div className="flex flex-wrap gap-3">

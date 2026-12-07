@@ -8,7 +8,7 @@ interface Props {
   atividades: Map<string, Atividade>
 }
 
-export const MENSAGEM_FORA_DO_LIMITE = `A tabela didática só é exibida para até ${N_TABELA} atividades e ${T_TABELA} minutos.`
+export const MENSAGEM_FORA_DO_LIMITE = `A tabela passo a passo só aparece para até ${N_TABELA} atividades e ${T_TABELA} minutos.`
 
 const chave = (i: number, t: number) => `${i},${t}`
 
@@ -65,7 +65,13 @@ export function TabelaPD({ dados, atividades }: Props) {
   return (
     <section aria-label="Tabela da programação dinâmica" className="space-y-5">
       <div className="max-w-prose space-y-2">
-        <h3 className="font-display text-2xl font-extrabold">Como a programação dinâmica decidiu</h3>
+        <h3 className="font-display text-2xl font-extrabold">Como o EstudaPlan decidiu</h3>
+        <p>
+          O EstudaPlan usa <strong>programação dinâmica</strong>: em vez de testar uma por uma todas as
+          combinações, ele monta uma tabela com a melhor soma possível para cada quantidade de atividades e de
+          minutos, reaproveitando as contas que já fez. No fim, volta pela tabela para descobrir quais atividades
+          entraram.
+        </p>
         <p className="text-tinta-suave">
           Cada célula <strong>OPT[i][t]</strong> guarda a maior soma de prioridades usando só as atividades 1 a i
           em até t minutos. A tabela é preenchida linha por linha; a resposta fica no canto,{' '}

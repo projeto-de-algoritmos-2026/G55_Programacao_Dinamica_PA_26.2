@@ -31,8 +31,8 @@ export function PainelTempo({ valor, erro, onMudar }: Props) {
             step={1}
             value={valor}
             onChange={(e) => onMudar(e.target.value)}
-            placeholder="0"
-            className="w-24 bg-transparent font-display text-4xl font-extrabold tabular-nums outline-none [font-stretch:85%]"
+            placeholder="ex.: 90"
+            className="w-24 bg-transparent font-display placeholder:font-sans placeholder:text-lg placeholder:font-bold placeholder:text-tinta-suave/50 text-4xl font-extrabold tabular-nums outline-none [font-stretch:85%]"
           />
           <span className="font-bold text-tinta-suave">min</span>
         </label>

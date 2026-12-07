@@ -3,12 +3,14 @@ import { expect, test, type Page } from '@playwright/test'
 
 const IMG = '../docs/img'
 
+const lousa = (page: Page) => page.locator('section[aria-label="Lousa"]')
+
 async function abrir(page: Page) {
   await page.goto('/')
-  await expect(page.getByText('Conectado')).toBeVisible()
+  // Os cartões de desafio só aparecem depois que a API respondeu.
+  await expect(lousa(page).getByRole('button', { name: /Tarde de estudos/ })).toBeVisible()
 }
 
-const lousa = (page: Page) => page.locator('section[aria-label="Lousa"]')
 const peca = (page: Page, nome: string) => page.locator('button[aria-pressed]').filter({ hasText: nome })
 
 async function carregarDesafio(page: Page, nome: string) {
@@ -44,25 +46,25 @@ test('tentativa na régua com uma atividade recusada', async ({ page }) => {
   await page.screenshot({ path: `${IMG}/tentativa.png` })
 })
 
-test('revelação, comparação com o guloso e tabela da PD', async ({ page }) => {
+test('revelação, comparação com o atalho e tabela da PD', async ({ page }) => {
   await abrir(page)
-  await carregarDesafio(page, 'Contraexemplo do guloso')
-  // A mesma tentativa do guloso: 8 pontos contra 10 do plano ótimo.
+  await carregarDesafio(page, 'Quando o atalho falha')
+  // A mesma tentativa do atalho (guloso): 8 pontos contra 10 do melhor plano.
   await peca(page, 'Revisar mapa mental de Grafos').click()
   await peca(page, 'Revisar 10 flashcards').click()
-  await page.getByRole('button', { name: /plano ótimo/ }).first().click()
+  await page.getByRole('button', { name: /melhor plano/ }).first().click()
   await expect(page.getByTestId('tempo-plano-otimo')).toHaveText(/10 de 10 min/)
   await page.waitForTimeout(2800) // fim das animações da revelação
   await page.evaluate('window.scrollTo(0, 0)')
   await page.screenshot({ path: `${IMG}/revelacao.png` })
 
   const abas = page.locator('section[aria-label="Entenda a jogada"]')
-  await page.getByRole('tab', { name: 'Comparar com o guloso' }).click()
+  await page.getByRole('tab', { name: 'Comparar com o atalho' }).click()
   await expect(abas.getByText('Ficou 2 pontos atrás.')).toBeVisible()
   await page.waitForTimeout(500)
   await abas.screenshot({ path: `${IMG}/comparacao.png` })
 
-  await page.getByRole('tab', { name: 'Como a PD decidiu' }).click()
+  await page.getByRole('tab', { name: 'Como o EstudaPlan decidiu' }).click()
   await page.getByRole('button', { name: 'Próximo' }).click()
   await expect(abas.getByText('Passo 2 de 4')).toBeVisible()
   await page.waitForTimeout(500)
@@ -73,18 +75,18 @@ test('estado de erro com o backend fora do ar', async ({ page }) => {
   // Simula o backend parado: toda chamada à API falha na rede.
   await page.route('**/api/**', (rota) => rota.abort('connectionrefused'))
   await page.goto('/')
-  await expect(page.getByText('Sem conexão com a API')).toBeVisible()
+  await expect(page.getByText('Sem conexão com o servidor')).toBeVisible()
 
-  await page.locator('input[placeholder="0"]').fill('60')
+  await page.getByLabel('Tempo disponível em minutos').fill('60')
   await page.getByRole('button', { name: /Nova atividade/ }).click()
   await page.getByPlaceholder('Resolver a lista 3 de Grafos').fill('Revisar a lista de Programação Dinâmica')
   await page.getByPlaceholder('Projeto de Algoritmos').fill('Projeto de Algoritmos')
   await page.getByRole('button', { name: '30', exact: true }).click()
   await page.getByRole('radio', { name: 'Prioridade 8' }).click()
-  await page.getByRole('button', { name: 'Adicionar à mesa' }).click()
+  await page.getByRole('button', { name: 'Adicionar', exact: true }).click()
 
-  await page.getByRole('button', { name: /plano ótimo/ }).first().click()
-  await expect(lousa(page).getByText(/Não foi possível conectar à API/)).toBeVisible()
+  await page.getByRole('button', { name: /melhor plano/ }).first().click()
+  await expect(lousa(page).getByText(/Não foi possível conectar ao servidor/)).toBeVisible()
   await page.waitForTimeout(400)
   await page.screenshot({ path: `${IMG}/estado-erro.png` })
 })

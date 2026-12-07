@@ -22,7 +22,7 @@ function estrelas(voce: number, otimo: number): number {
   return 0
 }
 
-/** A cena de revelação: estrelas, pódio Você × Guloso × PD e as três réguas. */
+/** A cena de revelação: estrelas, pódio Você × Atalho (guloso) × Melhor plano (PD) e as três réguas. */
 export function Revelacao({ resposta, atividades, tentativa, onJogarDeNovo }: Props) {
   const { pd, guloso, tempo_disponivel: capacidade } = resposta
   const jogou = tentativa.length > 0
@@ -35,12 +35,12 @@ export function Revelacao({ resposta, atividades, tentativa, onJogarDeNovo }: Pr
   let titulo: string
   if (!jogou) titulo = otimo === 0 ? 'Nenhuma atividade cabe nesse tempo.' : `O melhor plano soma ${otimo} pontos.`
   else if (voce >= otimo) titulo = 'Você achou o melhor plano possível.'
-  else titulo = `Faltaram ${otimo - voce} ${otimo - voce === 1 ? 'ponto' : 'pontos'} para o ótimo.`
+  else titulo = `Faltaram ${otimo - voce} ${otimo - voce === 1 ? 'ponto' : 'pontos'} para o melhor plano.`
 
   const placar = [
     ...(jogou ? [{ nome: 'Você', valor: voce, cor: 'bg-girassol', texto: 'text-girassol' }] : []),
-    { nome: 'Guloso', valor: guloso.prioridade_total, cor: 'bg-tomate', texto: 'text-tomate' },
-    { nome: 'Plano ótimo', valor: otimo, cor: 'bg-menta', texto: 'text-menta' },
+    { nome: 'Atalho', valor: guloso.prioridade_total, cor: 'bg-tomate', texto: 'text-tomate' },
+    { nome: 'Melhor plano', valor: otimo, cor: 'bg-menta', texto: 'text-menta' },
   ]
   const maior = Math.max(...placar.map((p) => p.valor), 1)
 
@@ -84,21 +84,24 @@ export function Revelacao({ resposta, atividades, tentativa, onJogarDeNovo }: Pr
             <ReguaDeMinutos capacidade={capacidade} blocos={tentativa} rotulo="Sua tentativa" altura="baixa" atrasoEntrada={500} />
           </Linha>
         )}
-        <Linha titulo="Guloso" detalhe={`${guloso.prioridade_total} pontos, sem garantia de ser o melhor`}>
+        <Linha
+          titulo="Atalho: o que rende mais por minuto primeiro"
+          detalhe={`${guloso.prioridade_total} pontos, sem garantia de ser o melhor`}
+        >
           <ReguaDeMinutos
             capacidade={capacidade}
             blocos={lista(guloso.selecionadas)}
-            rotulo="Plano do guloso"
+            rotulo="Plano do atalho"
             altura="baixa"
             destacarSobra
             atrasoEntrada={700}
           />
         </Linha>
-        <Linha titulo="Plano ótimo (programação dinâmica)" detalhe={`${otimo} pontos, garantido`}>
+        <Linha titulo="Melhor plano" detalhe={`${otimo} pontos, o máximo possível`}>
           <ReguaDeMinutos
             capacidade={capacidade}
             blocos={lista(pd.selecionadas)}
-            rotulo="Plano ótimo"
+            rotulo="Melhor plano"
             atrasoEntrada={900}
           />
           <p className="mt-1.5 text-sm text-giz/75 tabular-nums" data-testid="tempo-plano-otimo">
@@ -110,21 +113,21 @@ export function Revelacao({ resposta, atividades, tentativa, onJogarDeNovo }: Pr
 
       {primeiraDoGuloso && guloso.prioridade_total < otimo && (
         <p className="max-w-prose text-giz/85">
-          O guloso começou por <strong className="text-giz">{primeiraDoGuloso.nome}</strong>, a de melhor
-          prioridade por minuto, e terminou com {guloso.tempo_restante} min sem uso. A programação dinâmica testa
-          as combinações pela tabela e encontra uma que soma mais.
+          O atalho começou por <strong className="text-giz">{primeiraDoGuloso.nome}</strong>, a que rende mais
+          pontos por minuto, e deixou {guloso.tempo_restante} min sem uso. O EstudaPlan considera as combinações
+          possíveis e encontra uma que soma mais.
         </p>
       )}
       {guloso.prioridade_total === otimo && pd.selecionadas.length > 0 && (
         <p className="max-w-prose text-giz/85">
-          Desta vez o guloso também chegou ao ótimo. Isso não vale sempre: troque o tempo ou as atividades e
-          veja.
+          Desta vez o atalho também chegou ao melhor plano. Isso nem sempre acontece: troque o tempo ou as
+          atividades e veja.
         </p>
       )}
 
       {lista(pd.descartadas).length > 0 && (
         <p className="text-sm text-giz/70">
-          Ficaram de fora do plano ótimo: {lista(pd.descartadas).map((a) => a.nome).join(', ')}.
+          Ficaram de fora do melhor plano: {lista(pd.descartadas).map((a) => a.nome).join(', ')}.
         </p>
       )}
 

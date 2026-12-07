@@ -162,7 +162,7 @@ export function FolhaAtividade({ aberta, editando, disciplinasConhecidas, onSalv
             type="submit"
             className="rounded-xl bg-girassol px-5 py-2.5 font-bold text-breu shadow-[0_4px_0_var(--color-girassol-funda)] active:translate-y-1 active:shadow-none"
           >
-            {editando ? 'Salvar alterações' : 'Adicionar à mesa'}
+            {editando ? 'Salvar alterações' : 'Adicionar'}
           </button>
           <button type="button" onClick={onFechar} className="rounded-xl px-4 py-2.5 font-bold text-tinta-suave hover:bg-papel">
             Cancelar

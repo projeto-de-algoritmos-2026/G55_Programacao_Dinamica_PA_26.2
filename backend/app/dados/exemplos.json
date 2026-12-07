@@ -1,8 +1,8 @@
 [
   {
     "id": "contraexemplo-guloso",
-    "nome": "Contraexemplo do guloso",
-    "descricao": "Durações curtas para ver a tabela. O guloso fica com 8 pontos e a PD com 10.",
+    "nome": "Quando o atalho falha",
+    "descricao": "Pegar primeiro o que rende mais por minuto dá 8 pontos. O melhor plano chega a 10.",
     "tempo_disponivel": 10,
     "atividades": [
       { "id": "a1", "nome": "Revisar mapa mental de Grafos", "disciplina": "Projeto de Algoritmos", "duracao": 6, "prioridade": 7 },
@@ -13,8 +13,8 @@
   },
   {
     "id": "empate",
-    "nome": "Empate entre atividades",
-    "descricao": "Duas atividades com a mesma duração e prioridade, e tempo para só uma. No empate, a PD fica com a que aparece primeiro na lista.",
+    "nome": "Duas atividades iguais",
+    "descricao": "Mesma duração, mesma nota e tempo para só uma. O EstudaPlan fica com a primeira da lista.",
     "tempo_disponivel": 5,
     "atividades": [
       { "id": "e1", "nome": "Ler resumo de Grafos", "disciplina": "Projeto de Algoritmos", "duracao": 5, "prioridade": 5 },
@@ -24,7 +24,7 @@
   {
     "id": "tarde-de-estudos",
     "nome": "Tarde de estudos",
-    "descricao": "Três horas livres e oito atividades que somam mais de cinco horas. Grande demais para a tabela didática.",
+    "descricao": "Três horas livres e oito atividades que somam mais de cinco horas. Não dá para fazer tudo.",
     "tempo_disponivel": 180,
     "atividades": [
       { "id": "t1", "nome": "Revisar slides de Programação Dinâmica", "disciplina": "Projeto de Algoritmos", "duracao": 45, "prioridade": 9 },
