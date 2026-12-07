@@ -23,6 +23,7 @@ npm-debug.log*
 
 # Documentos internos de planejamento (não vão para o repositório)
 ROTEIRO_IMPLEMENTACAO.md
+ROTEIRO_VIDEO.md
 CLAUDE.md
 .claude/
 
