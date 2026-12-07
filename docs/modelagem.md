@@ -133,7 +133,7 @@ Os valores da tabela são os mesmos com qualquer critério de comparação no pr
 
 Como a reconstrução percorre a lista do fim para o começo e descarta sempre que pode, as atividades do fim da lista ficam de fora sempre que isso não piora o resultado. Na prática, quando há mais de uma solução ótima, ficam as que aparecem **antes**. A regra não tenta minimizar o tempo usado; ela garante que a mesma entrada produza sempre a mesma saída.
 
-O desafio **Empate entre atividades** mostra a regra com duas atividades idênticas e `T = 5`:
+O desafio **Duas atividades iguais** mostra a regra com duas atividades idênticas e `T = 5`:
 
 | i | id | Atividade | d | p |
 |:-:|---|---|:-:|:-:|
@@ -181,7 +181,7 @@ Os limites ficam num único lugar, `backend/app/limites.py`, espelhado em `front
 
 ## 5. Exemplo completo
 
-É o desafio **Contraexemplo do guloso**. As durações são curtas de propósito, para a tabela caber na tela. **`T = 10` minutos.**
+É o desafio **Quando o atalho falha**, o contraexemplo do guloso. As durações são curtas de propósito, para a tabela caber na tela. **`T = 10` minutos.**
 
 | i | id | Atividade | Disciplina | d (min) | p | p/d |
 |:-:|---|---|---|:-:|:-:|:-:|
@@ -217,7 +217,7 @@ As células em negrito formam o caminho da reconstrução. Alguns valores para c
 
 **Resultado da PD:** `{a2, a3}`, prioridade total **10**, tempo usado 10, tempo restante 0.
 
-Essa mesma tabela e esses mesmos passos são devolvidos por `POST /api/tabela` e exibidos na aba **Como a PD decidiu**, onde cada passo destaca as duas células consultadas.
+Essa mesma tabela e esses mesmos passos são devolvidos por `POST /api/tabela` e exibidos na aba **Como o EstudaPlan decidiu**, onde cada passo destaca as duas células consultadas.
 
 ---
 

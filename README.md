@@ -159,7 +159,7 @@ G55_Programacao_Dinamica_PA_26.2/
 │   └── pyproject.toml
 ├── frontend/
 │   ├── src/
-│   │   ├── components/       # mesa, régua, revelação, comparação e tabela da PD
+│   │   ├── components/       # atividades, régua, revelação, comparação e tabela da PD
 │   │   ├── services/api.ts
 │   │   ├── types.ts
 │   │   ├── validacao.ts
@@ -249,25 +249,27 @@ npm run capturas                  # regrava as imagens em docs/img
 
 ## Uso
 
-1. Acesse `http://localhost:5173` com o backend em execução. O indicador no topo mostra se a API está conectada.
-2. Abra **Desafios prontos** e escolha um exemplo, ou cadastre suas próprias atividades na mesa com nome, disciplina, duração em minutos e prioridade de 1 a 10. Cada atividade pode ser editada ou removida.
+A tela principal usa linguagem do dia a dia, para quem não conhece o algoritmo: o guloso aparece como **Atalho** ("o que rende mais por minuto primeiro") e a solução da programação dinâmica como **Melhor plano**. Os termos técnicos (algoritmo guloso, programação dinâmica, `OPT[i][t]`) ficam nas abas abertas depois da revelação, onde são explicados.
+
+1. Acesse `http://localhost:5173` com o backend em execução. Se a API não responder, um aviso aparece no topo.
+2. Escolha um dos desafios prontos na tela inicial, ou cadastre suas próprias atividades em **Nova atividade** com nome, disciplina, duração em minutos e prioridade de 1 a 10. Cada atividade pode ser editada ou removida. Com atividades já cadastradas, os desafios ficam no botão **Desafios prontos**, no topo.
 3. Informe **quanto tempo você tem**, em minutos.
-4. Monte sua tentativa: toque nas atividades da mesa para colocá-las na régua e toque na régua para tirar. Uma atividade que não cabe no tempo restante é recusada com o número de minutos que faltam.
-5. Clique em **Ver o plano ótimo** (ou **Comparar com o plano ótimo**, se você montou uma tentativa). A revelação mostra:
+4. Monte sua tentativa: toque nas suas atividades para colocá-las na régua e toque na régua para tirar. Uma atividade que não cabe no tempo restante é recusada com o número de minutos que faltam.
+5. Clique em **Ver o melhor plano** (ou **Comparar com o melhor plano**, se você montou uma tentativa). A revelação mostra:
    - se você montou uma tentativa, uma nota de 0 a 3 estrelas em relação ao ótimo;
-   - o placar em pontos de prioridade: o seu (se houver tentativa), o do guloso e o da PD;
-   - as réguas de minutos, uma embaixo da outra: a sua (se houver), a do guloso (com a sobra destacada) e a da programação dinâmica;
-   - o tempo usado e o tempo restante do plano ótimo;
-   - as atividades que ficaram de fora do plano ótimo.
-6. Use a aba **Comparar com o guloso** para ver em que ordem o guloso examinou as atividades e por que cada uma entrou ou foi pulada.
-7. Use a aba **Como a PD decidiu** para ver a tabela `OPT[i][t]` e percorrer a reconstrução com **Anterior** e **Próximo** (ou as setas ← e →). Cada passo destaca as células consultadas e mostra os valores sem e com a atividade. Acima de 8 atividades ou 30 minutos, a aba avisa que a tabela não é exibida.
+   - o placar em pontos de prioridade: o seu (se houver tentativa), o do atalho (guloso) e o do melhor plano (PD);
+   - as réguas de minutos, uma embaixo da outra: a sua (se houver), a do atalho (com a sobra destacada) e a do melhor plano;
+   - o tempo usado e o tempo restante do melhor plano;
+   - as atividades que ficaram de fora do melhor plano.
+6. Use a aba **Comparar com o atalho** para ver em que ordem o guloso examinou as atividades e por que cada uma entrou ou foi pulada.
+7. Use a aba **Como o EstudaPlan decidiu** para ver a tabela `OPT[i][t]` e percorrer a reconstrução com **Anterior** e **Próximo** (ou as setas ← e →). Cada passo destaca as células consultadas e mostra os valores sem e com a atividade. Acima de 8 atividades ou 30 minutos, a aba avisa que a tabela não é exibida.
 
 ### Desafios prontos
 
 | Desafio | `T` | Atividades | O que mostra |
 |---|:-:|:-:|---|
-| Contraexemplo do guloso | 10 min | 4 | A tabela da PD e o guloso perdendo: 8 pontos contra 10 |
-| Empate entre atividades | 5 min | 2 idênticas | A regra de empate: a PD fica com a que aparece primeiro |
+| Quando o atalho falha | 10 min | 4 | O contraexemplo do guloso e a tabela da PD: 8 pontos contra 10 |
+| Duas atividades iguais | 5 min | 2 idênticas | A regra de empate: a PD fica com a que aparece primeiro |
 | Tarde de estudos | 180 min | 8, de 15 a 60 min | Um caso realista, grande demais para a tabela didática |
 
 Em **Tarde de estudos**, o plano ótimo é único: as atividades `t1`, `t2`, `t5` e `t7`, com 30 pontos e os 180 minutos ocupados. Esse resultado foi conferido pela força bruta nos testes. Nessa instância, o guloso também chega a 30 pontos, o que mostra que ele pode acertar sem que isso valha sempre.
@@ -327,7 +329,7 @@ Capturas reais em 1366×768, geradas por `npm run capturas` (Playwright) com a a
 
 | Tela inicial com os desafios prontos | Edição de uma atividade |
 | :---: | :---: |
-| ![Tela inicial com o campo de tempo, a mesa vazia e os três desafios prontos](./docs/img/inicio.png) | ![Folha de edição com nome, disciplina, duração e prioridade](./docs/img/cadastro.png) |
+| ![Tela inicial com o campo de tempo, a lista de atividades vazia e os três desafios prontos](./docs/img/inicio.png) | ![Folha de edição com nome, disciplina, duração e prioridade](./docs/img/cadastro.png) |
 
 | Tentativa na régua, com uma atividade recusada | Revelação: você × guloso × plano ótimo |
 | :---: | :---: |
