@@ -69,7 +69,7 @@ export function ComparacaoGuloso({ resposta, atividades }: Props) {
                 >
                   <span className="min-w-0 flex-1">
                     <span className="block truncate font-bold">{a.nome}</span>
-                    <span className="text-xs opacity-80">{nomeDisciplina(a.disciplina)}</span>
+                    <span className="text-sm opacity-80">{nomeDisciplina(a.disciplina)}</span>
                   </span>
                   <span className="text-sm tabular-nums">
                     {a.prioridade} {a.prioridade === 1 ? 'ponto' : 'pontos'} em {a.duracao} min, {(a.prioridade / a.duracao).toFixed(2).replace('.', ',')} por min

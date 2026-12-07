@@ -107,16 +107,37 @@
 }
 
 @layer base {
+  /* Todos os tamanhos do Tailwind são em rem: crescer a fonte da raiz em telas
+     largas aumenta a interface inteira na mesma proporção. */
   html {
+    font-size: 100%;
     color-scheme: dark;
     background: var(--color-papel);
     color: var(--color-tinta);
     -webkit-font-smoothing: antialiased;
   }
 
+  @media (min-width: 1280px) {
+    html {
+      font-size: 106.25%;
+    }
+  }
+
+  @media (min-width: 1440px) {
+    html {
+      font-size: 112.5%;
+    }
+  }
+
+  @media (min-width: 1800px) {
+    html {
+      font-size: 118.75%;
+    }
+  }
+
   body {
     font-family: var(--font-sans);
-    font-size: 15px;
+    font-size: 1rem;
     line-height: 1.5;
   }
 

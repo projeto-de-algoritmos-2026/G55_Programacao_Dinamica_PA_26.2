@@ -151,7 +151,7 @@ export function FolhaAtividade({ aberta, editando, disciplinasConhecidas, onSalv
               </button>
             ))}
           </div>
-          <p className="mt-1.5 text-xs text-tinta-suave">
+          <p className="mt-1.5 text-sm text-tinta-suave">
             1 é "dá para deixar para depois"; 10 é "preciso fazer hoje". A nota é sua e não mede aprendizado.
           </p>
           {erros.prioridade && <p className="mt-1 text-sm text-tomate">{erros.prioridade}</p>}

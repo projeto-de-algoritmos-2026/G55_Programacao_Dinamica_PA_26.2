@@ -184,7 +184,7 @@ export function TabelaPD({ dados, atividades }: Props) {
             p={prioridades[passo.i - 1]}
             valorAtual={tabela[passo.i][passo.t]}
           />
-          <p className="text-xs text-tinta-suave">Dica: use as setas ← e → do teclado.</p>
+          <p className="text-sm text-tinta-suave">Dica: use as setas ← e → do teclado.</p>
         </div>
       ) : (
         <p className="text-tinta-suave">Sem atividades, não há passos de reconstrução.</p>

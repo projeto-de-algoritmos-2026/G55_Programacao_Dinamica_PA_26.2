@@ -421,7 +421,7 @@ function App() {
 /** Marca: três peças de larguras diferentes encaixadas numa régua. */
 function Marca() {
   return (
-    <svg width="44" height="44" viewBox="0 0 44 44" aria-hidden="true">
+    <svg viewBox="0 0 44 44" aria-hidden="true" className="h-11 w-11 shrink-0">
       <rect width="44" height="44" rx="12" fill="var(--color-lousa-clara)" />
       <rect x="7" y="17" width="14" height="12" rx="3" fill="var(--color-menta)" />
       <rect x="22" y="17" width="9" height="12" rx="3" fill="var(--color-girassol)" />

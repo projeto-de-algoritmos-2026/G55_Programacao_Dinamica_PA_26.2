@@ -81,7 +81,7 @@ export function BlocoAtividade({
         style={{ background: c.fundo, color: c.texto, borderColor: c.borda }}
       >
         <span className="line-clamp-2 leading-snug font-bold">{atividade.nome}</span>
-        <span className="text-xs opacity-80">{nomeDisciplina(atividade.disciplina)}</span>
+        <span className="text-sm opacity-80">{nomeDisciplina(atividade.disciplina)}</span>
         <span className="mt-auto flex items-end justify-between gap-2 pt-1">
           <span className="font-display text-lg leading-none font-extrabold tabular-nums">
             {atividade.duracao}

@@ -72,7 +72,7 @@ export function Revelacao({ resposta, atividades, tentativa, onJogarDeNovo }: Pr
               className={`w-full origin-bottom animate-crescer rounded-t-xl ${p.cor}`}
               style={{ height: `${1.9 + (p.valor / maior) * 4}rem`, animationDelay: `${150 + k * 140}ms` }}
             >
-              <span className="block pt-1.5 text-center text-xs font-bold text-breu">{p.nome}</span>
+              <span className="block pt-1.5 text-center text-sm leading-tight font-bold text-breu">{p.nome}</span>
             </div>
           </div>
         ))}
@@ -132,7 +132,7 @@ export function Revelacao({ resposta, atividades, tentativa, onJogarDeNovo }: Pr
       )}
 
       <div className="flex flex-wrap items-center justify-between gap-4 border-t border-lousa-linha pt-5">
-        <p className="max-w-md text-xs text-giz/60">{AVISO_PRIORIDADE}</p>
+        <p className="max-w-md text-sm text-giz/65">{AVISO_PRIORIDADE}</p>
         <button
           type="button"
           onClick={onJogarDeNovo}

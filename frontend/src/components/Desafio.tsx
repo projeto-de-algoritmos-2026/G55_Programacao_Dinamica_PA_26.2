@@ -47,11 +47,11 @@ export function Desafio(props: Props) {
                   key={e.id}
                   type="button"
                   onClick={() => props.onCarregarExemplo(e)}
-                  className="rounded-2xl border-2 border-lousa-linha bg-lousa-clara p-3 text-left text-giz transition hover:-translate-y-0.5 hover:border-girassol"
+                  className="flex flex-col items-start justify-start rounded-2xl border-2 border-lousa-linha bg-lousa-clara p-3 text-left text-giz transition hover:-translate-y-0.5 hover:border-girassol"
                 >
                   <span className="block font-display text-lg font-bold">{e.nome}</span>
                   <span className="mt-1 block text-sm text-giz/80">{e.descricao}</span>
-                  <span className="mt-2 block text-xs text-giz/60">
+                  <span className="mt-auto block pt-2 text-sm text-giz/65">
                     {e.atividades.length} atividades em {e.tempo_disponivel} min
                   </span>
                 </button>
@@ -130,7 +130,7 @@ function Contador({ valor, rotulo, destaque }: { valor: number; rotulo: string; 
       >
         {valor}
       </span>
-      <span className="mt-1 block text-xs text-giz/70">{rotulo}</span>
+      <span className="mt-1 block text-sm text-giz/70">{rotulo}</span>
     </p>
   )
 }
