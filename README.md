@@ -347,7 +347,17 @@ Capturas reais em 1366×768, geradas por `npm run capturas` (Playwright) com a a
 
 ## Apresentação
 
-Pendente.
+Clique na imagem para assistir ao vídeo de apresentação do EstudaPlan.
+
+<p align="center">
+  <a href="https://youtu.be/hg1eEZ3Py3w">
+    <img src="./docs/img/apresentacao.jpg" alt="Tela inicial do vídeo de apresentação do EstudaPlan, com o botão de reproduzir" width="640">
+  </a>
+</p>
+
+<p align="center">
+  <a href="https://youtu.be/hg1eEZ3Py3w"><b>▶ Assistir no YouTube</b></a>
+</p>
 
 ---
 
